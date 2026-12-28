@@ -28,6 +28,10 @@ nav b{font-family:"Space Grotesk";font-size:19px;margin-right:auto}
 nav b span{color:var(--cy)}
 nav a{text-decoration:none;color:var(--soft);font-weight:500}
 nav a:hover{color:var(--ink)}
+.links{display:contents}
+#menu{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;padding:0 11px;background:transparent;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+#menu i{display:block;height:2px;background:var(--ink);border-radius:2px}
+#arch-m{display:none;width:100%;max-width:420px;height:auto;margin:0 auto}
 #lang{background:transparent;color:var(--cy);border:1.5px solid var(--cy);border-radius:22px;font:600 15px Inter;padding:0 16px;min-height:44px;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:3px}
 /* hero */
@@ -116,14 +120,16 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:
 .contact .mail{margin-top:18px;font-size:16px;color:var(--cy)}
 footer{background:var(--deep);color:var(--soft);font-size:14px;padding:20px max(5vw,16px);border-top:1px solid var(--line);text-align:center}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.photo{width:min(78vw,340px);order:-1}.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){nav .links{display:none}.chip{font-size:12px;padding:5px 9px}}
+@media(max-width:760px){nav .wrap{gap:12px}#menu{display:inline-flex}nav .links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--deep);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}nav.open .links{display:flex}nav .links a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}nav .links a:last-child{border-bottom:0}}
+@media(max-width:640px){.chip{font-size:12px;padding:5px 9px}#arch{display:none}#arch-m{display:block}.steps{grid-template-columns:minmax(0,1fr)}.step{padding-right:0}.term{font-size:13px}.btn{flex:1 1 auto;justify-content:center}.card{padding:20px}.band{padding-block:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before{animation:none!important;transition:none!important}.term div{opacity:1}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <b>reinaldo<span>.</span>porto</b>
-  <span class="links" style="display:contents">
+  <button id="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="navlinks"><i></i><i></i><i></i></button>
+  <span class="links" id="navlinks">
     <a href="#arquitectura"><span lang="es">Arquitectura</span><span lang="en">Architecture</span></a>
     <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
     <a href="#trayectoria"><span lang="es">Trayectoria</span><span lang="en">Career</span></a>
@@ -201,6 +207,32 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;padding:20px max(
         <text x="857" y="186" text-anchor="middle" fill="#e9f5f5" font-size="16" font-weight="700"><tspan lang="es">Pagos automáticos</tspan><tspan lang="en">Auto payments</tspan></text>
         <rect x="770" y="255" width="175" height="70" rx="14" fill="#0b2f37" stroke="#1d4a53" stroke-width="2"/>
         <text x="857" y="296" text-anchor="middle" fill="#e9f5f5" font-size="16" font-weight="700"><tspan lang="es">Identidad</tspan><tspan lang="en">Identity check</tspan></text>
+      </g>
+    </svg>
+    <svg id="arch-m" viewBox="0 0 340 560" role="img" aria-label="Diagrama de arquitectura">
+      <g fill="none" stroke="#6fe3ff" stroke-width="2.5">
+        <path class="flow" d="M170 84V122" marker-end="url(#ar)"/>
+        <path class="flow" d="M170 344C170 380 58 380 58 446" marker-end="url(#ar)"/>
+        <path class="flow" d="M170 344V446" marker-end="url(#ar)"/>
+        <path class="flow" d="M170 344C170 380 282 380 282 446" marker-end="url(#ar)"/>
+      </g>
+      <g font-family="Space Grotesk,Inter,sans-serif">
+        <rect x="70" y="10" width="200" height="72" rx="14" fill="#0b2f37" stroke="#1d4a53" stroke-width="2"/>
+        <text x="170" y="53" text-anchor="middle" fill="#e9f5f5" font-size="19" font-weight="700"><tspan lang="es">Canales comerciales</tspan><tspan lang="en">Sales channels</tspan></text>
+        <rect x="20" y="130" width="300" height="214" rx="18" fill="#0f3a43" stroke="#ff7a59" stroke-width="2.5"/>
+        <polygon points="170,150 226,182 226,246 170,278 114,246 114,182" fill="#07232a" stroke="#6fe3ff" stroke-width="2"/>
+        <text x="170" y="210" text-anchor="middle" fill="#6fe3ff" font-size="17" font-weight="700"><tspan lang="es">Dominio</tspan><tspan lang="en">Domain</tspan></text>
+        <text x="170" y="232" text-anchor="middle" fill="#a3c3c6" font-size="14"><tspan lang="es">puertos</tspan><tspan lang="en">ports</tspan></text>
+        <text x="170" y="308" text-anchor="middle" fill="#e9f5f5" font-size="20" font-weight="700"><tspan lang="es">Adaptadores NestJS</tspan><tspan lang="en">NestJS adapters</tspan></text>
+        <text x="170" y="331" text-anchor="middle" fill="#ff7a59" font-size="15" font-weight="700"><tspan lang="es">arquitectura hexagonal</tspan><tspan lang="en">hexagonal architecture</tspan></text>
+        <rect x="4" y="454" width="104" height="96" rx="12" fill="#0b2f37" stroke="#1d4a53" stroke-width="2"/>
+        <text x="56" y="496" text-anchor="middle" fill="#e9f5f5" font-size="15" font-weight="700"><tspan lang="es">Core de</tspan><tspan lang="en">Loan</tspan></text>
+        <text x="56" y="516" text-anchor="middle" fill="#e9f5f5" font-size="15" font-weight="700"><tspan lang="es">créditos</tspan><tspan lang="en">core</tspan></text>
+        <rect x="118" y="454" width="104" height="96" rx="12" fill="#0b2f37" stroke="#1d4a53" stroke-width="2"/>
+        <text x="170" y="496" text-anchor="middle" fill="#e9f5f5" font-size="15" font-weight="700"><tspan lang="es">Pagos</tspan><tspan lang="en">Auto</tspan></text>
+        <text x="170" y="516" text-anchor="middle" fill="#e9f5f5" font-size="15" font-weight="700"><tspan lang="es">automáticos</tspan><tspan lang="en">payments</tspan></text>
+        <rect x="232" y="454" width="104" height="96" rx="12" fill="#0b2f37" stroke="#1d4a53" stroke-width="2"/>
+        <text x="284" y="506" text-anchor="middle" fill="#e9f5f5" font-size="15" font-weight="700"><tspan lang="es">Identidad</tspan><tspan lang="en">Identity</tspan></text>
       </g>
     </svg>
     <div class="aws tags"><i>AWS ECS</i><i>RDS</i><i>SNS</i><i>Secrets Manager</i><i>CloudWatch</i><i>ALB</i><i>PostgreSQL</i><i>DynamoDB</i><i>Redis</i><i>Docker</i><i>Swagger/OpenAPI</i><i>JWT</i><i>Bitbucket Pipelines</i></div>
@@ -318,6 +350,9 @@ const root=document.documentElement;
 try{const s=localStorage.getItem('lang');if(s==='en'||s==='es')root.lang=s}catch(e){}
 document.getElementById('lang').addEventListener('click',()=>{root.lang=root.lang==='es'?'en':'es';try{localStorage.setItem('lang',root.lang)}catch(e){}});
 
+const nav=document.querySelector('nav'),mb=document.getElementById('menu');
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
 const cv=document.getElementById('net'),cx=cv.getContext('2d');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let W=0,H=0,pts=[];
